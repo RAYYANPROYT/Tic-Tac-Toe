@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe — NEON GRID</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- MENU SCREEN -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-inner">
+      <div class="logo-block">
+        <div class="logo-x">X</div>
+        <div class="logo-title">NEON<br/>GRID</div>
+        <div class="logo-o">O</div>
+      </div>
+
+      <div class="section-label">SELECT BOARD</div>
+      <div class="mode-selector">
+        <button class="mode-btn active" data-size="3">3×3</button>
+        <button class="mode-btn" data-size="4">4×4</button>
+        <button class="mode-btn" data-size="5">5×5</button>
+      </div>
+
+      <div class="section-label">DIFFICULTY</div>
+      <div class="diff-selector">
+        <button class="diff-btn active" data-diff="easy">EASY</button>
+        <button class="diff-btn" data-diff="medium">MEDIUM</button>
+        <button class="diff-btn" data-diff="hard">HARD</button>
+      </div>
+
+      <button id="start-btn" class="start-btn">
+        <span>PLAY</span>
+        <div class="btn-shine"></div>
+      </button>
+
+      <div class="hint-text">You are <span class="x-color">X</span> · AI is <span class="o-color">O</span></div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <button id="back-btn" class="icon-btn" title="Back to menu">&#8592;</button>
+      <div class="game-info">
+        <span id="mode-label">3×3</span>
+        <span class="sep">|</span>
+        <span id="diff-label">EASY</span>
+      </div>
+      <button id="restart-btn" class="icon-btn" title="Restart">&#8635;</button>
+    </div>
+
+    <div class="scoreboard">
+      <div class="score-block" id="score-x">
+        <div class="score-sym x-color">X</div>
+        <div class="score-val" id="score-x-val">0</div>
+        <div class="score-name">YOU</div>
+      </div>
+      <div class="score-block draw-block">
+        <div class="score-sym draw-color">—</div>
+        <div class="score-val" id="score-draw-val">0</div>
+        <div class="score-name">DRAW</div>
+      </div>
+      <div class="score-block" id="score-o">
+        <div class="score-sym o-color">O</div>
+        <div class="score-val" id="score-o-val">0</div>
+        <div class="score-name">AI</div>
+      </div>
+    </div>
+
+    <div id="status-bar">
+      <div id="status-text">YOUR TURN</div>
+      <div id="status-indicator" class="indicator x-indicator"></div>
+    </div>
+
+    <div id="board-container">
+      <div id="board"></div>
+    </div>
+
+    <div id="ai-thinking" class="ai-thinking hidden">
+      <div class="thinking-dots"><span></span><span></span><span></span></div>
+      <span>AI THINKING</span>
+    </div>
+  </div>
+
+  <!-- WIN OVERLAY -->
+  <div id="win-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div id="win-icon" class="win-icon"></div>
+      <div id="win-text" class="win-text"></div>
+      <div id="win-sub" class="win-sub"></div>
+      <div class="overlay-btns">
+        <button id="play-again-btn" class="play-again-btn">PLAY AGAIN</button>
+        <button id="menu-btn" class="menu-btn-overlay">MENU</button>
+      </div>
+    </div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <script src="ai.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
